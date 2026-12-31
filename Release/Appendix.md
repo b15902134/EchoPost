@@ -764,7 +764,7 @@ App 向 Apps Script 傳送以下 JSON。
 
 ### 公開原始碼和正式郵局的差別
 
-這份紀錄對應 EchoPost 1.0.0（Build 1）候選版。GitHub 的公開專案保留郵局網址欄位，下載後要先設定自己的部署網址。上面提到的連線測試使用本機發行副本的設定。當時完成了未簽署的 Release 封存，尚未透過 TestFlight 驗證。
+這份紀錄對應 EchoPost 1.0.0（Build 1）候選版。GitHub 公開版已內建與本機發行副本相同的正式郵局網址，下載後不必另行設定。當時完成了未簽署的 Release 封存，尚未透過 TestFlight 驗證。
 
 ## 14. What I Learned｜從 SwiftUI 到後端開發
 

@@ -41,7 +41,7 @@ App 和每日回憶 Widget 的最低部署版本均為 iOS 18.0。iOS 26 以上�
 
 此版更換了 Bundle ID 與 App Group。舊開發版的收藏不會自動轉移，請先保留舊 App 並匯出備份，再於新版匯入核對。
 
-本機候選版已完成未簽署的 Release 封存，88 項 Swift 測試通過。尚未上架，真機跨裝置寄收仍待驗證。公開原始碼保留自訂郵局設定。
+本機候選版已完成未簽署的 Release 封存，88 項 Swift 測試通過。尚未上架，真機跨裝置寄收仍待驗證。公開版預設連接正式 Google 郵局。
 
 [商店文案](Release/AppStore.txt) · [隱私政策草稿](Release/Privacy-DRAFT.html) · [素材授權待核清冊](Release/素材授權清冊.csv)
 
@@ -52,9 +52,9 @@ App 和每日回憶 Widget 的最低部署版本均為 iOS 18.0。iOS 26 以上�
 3. 真機執行時，替 App 和 DailyMemoryExtension 選擇開發團隊，設定可用的 Bundle ID。兩個 target 須共用同一個 App Group，並同步更新 [entitlements](DailyMemory.entitlements) 和程式中的群組識別碼。
 4. 錄音、拍攝與定位需要對應權限。麥克風收音、藍牙與背景中斷請在實體裝置測試。
 
-## Google 郵局（選用）
+## Google 郵局（預設啟用）
 
-這份程式碼已移除個人部署網址。建立自己的 Apps Script 專案，依照[安裝說明](GooglePost/安裝說明.txt)部署 [Code.gs](GooglePost/Code.gs)，再將 [EPGooglePost.swift](final2/EchoPost/Infrastructure/Cloud/EPGooglePost.swift) 的 YOUR_APPS_SCRIPT_EXEC_URL 換成部署網址。未設定郵局仍可本機收藏及匯出 HTML。
+下載後直接開啟 final2.xcodeproj 即可，無需 Python 或另填網址。正式服務共用寄件額度，每台裝置每日 5 封，全站每日 100 封。只有確認同意並按下上傳才會寄出作品。需要獨立郵局時，可依照[安裝說明](GooglePost/安裝說明.txt)部署自己的服務，並用 [prepare.py](Release/prepare.py) 產生自訂副本。
 
 第四版支援單人或 2 至 50 台裝置共用序號。雙方須連到同一個郵局。寄件人從詳細頁取得序號或 QR Code，收件人在郵局輸入或掃描後領取。這份示範未驗證正式後端的跨裝置寄收。
 

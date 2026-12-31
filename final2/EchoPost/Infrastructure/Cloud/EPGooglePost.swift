@@ -17,7 +17,7 @@ private final class EPGoogleRedirects: NSObject, URLSessionTaskDelegate {
 }
 
 struct EPGooglePost: Codable {
-    var endpoint = "YOUR_APPS_SCRIPT_EXEC_URL"
+    var endpoint = "https://script.google.com/macros/s/AKfycbxbWcarRHSQjW8AVuy9xazwWKn7QgMrb9ZVxt9XLQSwQTp9RBOc5_Xb6m5oKFhAqJOS/exec"
     var key = ""
     private static let service = "EchoPost.GooglePost"
 

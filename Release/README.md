@@ -4,15 +4,15 @@
 
 ## 1　下載和設定
 
-[下載 main ZIP](https://github.com/b15902134/EchoPost/archive/refs/heads/main.zip)，解壓縮後在專案根目錄開啟終端機。建議使用已驗證過專案格式的 Xcode 27 和 Python 3。只看本機功能可開啟 final2.xcodeproj。
+[下載 main ZIP](https://github.com/b15902134/EchoPost/archive/refs/heads/main.zip)，解壓縮後在專案根目錄開啟終端機。建議使用已驗證過專案格式的 Xcode 27 和 Python 3。Python 3 僅供選用工具使用。
 
-先向作者私下取得既有郵局的 /exec 網址，或依下節建立自己的郵局。接著執行
+**正式郵局已內建。** 直接開啟 final2.xcodeproj，跳到第 3 節設定 Apple 簽署即可。只有需要產生獨立副本或自訂設定時，才需執行以下指令。
 
 ```sh
 python3 Release/prepare.py
 ```
 
-輸入 App Bundle ID、App Group 和郵局網址。工具會在桌面建立獨立的 EchoPost-Signing- 開頭資料夾，保留下載的原始碼。請開啟工具印出的新專案路徑。略過網址只能測試離線功能。網址會包含在發行 App 中，不能用作管理憑證。
+輸入 App Bundle ID、App Group 和郵局網址。工具會在桌面建立獨立的 EchoPost-Signing- 開頭資料夾，保留下載的原始碼。請開啟工具印出的新專案路徑。郵局網址留空會沿用內建的正式郵局。網址會包含在發行 App 中，不能用作管理憑證。
 
 ## 2　Google 郵局
 

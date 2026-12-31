@@ -21,7 +21,7 @@ if __name__ == "__main__":
             sys.exit("識別碼格式錯誤")
     if not group.startswith("group."):
         sys.exit("App Group 必須以 group. 開頭")
-    endpoint = "https://script.google.com/macros/s/EXAMPLE/exec" if check else getpass.getpass("郵局 /exec 網址（輸入時隱藏，離線測試可留空） ").strip()
+    endpoint = "https://script.google.com/macros/s/EXAMPLE/exec" if check else getpass.getpass("郵局 /exec 網址（輸入時隱藏，留空沿用正式郵局） ").strip()
     if endpoint and not re.fullmatch(r"https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec", endpoint):
         sys.exit("請使用 Google Apps Script 網頁應用程式的 /exec 網址")
     parent = Path(tempfile.gettempdir()) if check else Path.home() / "Desktop"
@@ -44,7 +44,10 @@ if __name__ == "__main__":
         ]:
             replace(name,"group."+default,group,count)
         if endpoint:
-            replace("final2/EchoPost/Infrastructure/Cloud/EPGooglePost.swift","YOUR_APPS_SCRIPT_EXEC_URL",endpoint,1)
+            name = "final2/EchoPost/Infrastructure/Cloud/EPGooglePost.swift"
+            pattern = r'(?m)^    var endpoint = "(https://script[.]google[.]com/macros/s/[A-Za-z0-9_-]+/exec)"$'
+            current, = re.findall(pattern, (out/name).read_text(encoding="utf8"))
+            replace(name,current,endpoint,1)
     except BaseException:
         shutil.rmtree(out)
         raise
@@ -55,4 +58,4 @@ if __name__ == "__main__":
         print(out/"final2.xcodeproj")
         print("請在 Xcode 為兩個 target 選擇同一 Team。請勿公開此副本。")
         if not endpoint:
-            print("尚未設定郵局，僅供離線測試。")
+            print("已沿用內建的正式郵局。")

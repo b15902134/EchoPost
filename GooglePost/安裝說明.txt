@@ -1,4 +1,4 @@
-EchoPost 郵局第四版｜管理者更新一次
+EchoPost 郵局第四版｜公開版已內建正式郵局，以下僅供另建服務或管理者更新使用。
 
 1. 在 https://script.google.com 建立獨立專案，首次使用請新增網頁應用程式部署。將部署的 /exec 網址填入 EPGooglePost.swift 的 endpoint。
 2. 將 Code.gs 全文換成新版並儲存。不要貼入 Test.js。
