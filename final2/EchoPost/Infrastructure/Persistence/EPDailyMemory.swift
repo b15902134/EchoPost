@@ -29,7 +29,7 @@ nonisolated struct EPDailyMemory: Codable, Equatable, Sendable {
     }
 
     @concurrent static func publish(_ entries: [Self], mediaRoot: URL) async {
-        guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.devplaceholder.O2A2IP2M.final2.daily") else { return }
+        guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.b15902134.EchoPost") else { return }
         let index = root.appendingPathComponent("daily.json")
         let folder = root.appendingPathComponent("DailyPhotos")
         do {

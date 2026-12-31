@@ -39,8 +39,8 @@ struct EPLayerContent: View {
     private var ink: Color { layer.ink.map { Color(epHex: $0) } ?? design.palette.accent }
     private var font: Font {
         if let name = layer.fontName ?? (layer.fontStyle == nil ? design.fontName : nil), !name.isEmpty {
-            return Font.custom(name, size: typeSize * (layer.fontSize ?? 18) / 18)
-                .bold(layer.bold == true)
+            let custom = Font.custom(name, size: typeSize * (layer.fontSize ?? 18) / 18)
+            return layer.bold == true ? custom.bold() : custom
         }
         if layer.fontSize == nil && layer.fontStyle == nil && layer.bold == nil {
             return .system(.body, design: design.typeface.fontDesign, weight: .medium)

@@ -33,7 +33,7 @@ struct Provider: TimelineProvider {
     }
 
     private func entry(at date: Date) -> DayEntry {
-        guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.devplaceholder.O2A2IP2M.final2.daily"),
+        guard let root = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.b15902134.EchoPost"),
               let data = try? Data(contentsOf: root.appendingPathComponent("daily.json")),
               let cards = try? JSONDecoder().decode([Memory].self, from: data), !cards.isEmpty else {
             return DayEntry(date: date, memory: nil, photo: nil)
@@ -59,7 +59,7 @@ struct MemoryView: View {
     let entry: DayEntry
     @Environment(\.widgetFamily) private var family
 
-    private var settings: UserDefaults? { UserDefaults(suiteName: "group.devplaceholder.O2A2IP2M.final2.daily") }
+    private var settings: UserDefaults? { UserDefaults(suiteName: "group.com.b15902134.EchoPost") }
     private var style: Int { settings?.integer(forKey: "dailyStyle") ?? 0 }
     private var locked: Bool { settings?.bool(forKey: "EchoPost.requireUnlock") == true }
 

@@ -44,6 +44,7 @@ struct EPGooglePostView: View {
     @State private var preparingHTML = false
     @State private var sentNow = false
     @State private var confirming = false
+    @State private var uploadConsent = false
     @State private var groupDelivery = false
     @State private var recipientLimit = 5
     @State private var message = ""
@@ -151,6 +152,10 @@ struct EPGooglePostView: View {
                     Text(epText("共用同一組序號或 QR Code。任何拿到序號的人都能領取，直到名額用完。", "Share one code or QR code. Anyone with it can claim until all slots are taken."))
                 }
                 Text(epText("序號有效 7 天。文字、地名、照片和錄音會上傳到 Google Drive，郵局管理者可讀取。", "Valid for 7 days. Text, place, photos and audio are stored in Google Drive and readable by the post office owner.")).font(.footnote)
+                NavigationLink(EPPolicyView.title) { EPPolicyView() }
+                Toggle(epText("我有權分享這封信，並同意上傳至 Google 郵局。", "I have permission to share this postcard and agree to upload it to Google Post."), isOn: $uploadConsent)
+                    .onChange(of: groupDelivery) { uploadConsent = false }
+                    .onChange(of: recipientLimit) { uploadConsent = false }
                 Button(epText("上傳並取得序號", "Upload and get code")) {
                     run {
                         let limit = groupDelivery ? recipientLimit : 1
@@ -178,9 +183,10 @@ struct EPGooglePostView: View {
                         value.checkedAt = .now
                         try post.saveTicket(value, "send/" + card.id)
                         ticket = value
+                        uploadConsent = false
                         sentNow = true
                     }
-                }.disabled(ticket == nil)
+                }.disabled(ticket == nil || !uploadConsent || busy)
             }
         }
     }

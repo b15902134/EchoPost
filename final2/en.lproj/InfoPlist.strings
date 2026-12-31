@@ -7,8 +7,6 @@
 /* Privacy - Camera Usage Description */
 "NSCameraUsageDescription" = "Take a photo for a postcard or scan a QR code to enter a postcard pickup code.";
 
-/* Privacy - Local Network Usage Description */
-"NSLocalNetworkUsageDescription" = "EchoPost connects to a local mail service during development. Sent postcards use a secure cloud connection.";
 
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "Save a location on your private memory map. GPS coordinates stay private when you send a postcard.";
@@ -16,3 +14,5 @@
 /* Privacy - Microphone Usage Description */
 "NSMicrophoneUsageDescription" = "Record the sounds around you for an audio postcard.";
 
+
+"NSFaceIDUsageDescription" = "Unlock your private EchoPost collection using Face ID.";

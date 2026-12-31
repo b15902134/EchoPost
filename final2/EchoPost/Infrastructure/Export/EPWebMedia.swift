@@ -41,30 +41,32 @@ struct EPWebMediaSettings: View {
         }
         if audioURL != nil {
             Section(epText("同步字幕", "Captions")) {
-                Button(epText("裝置端語音辨識", "Transcribe on device"), systemImage: "captions.bubble") {
-                    working = true
-                    transcribe = true
-                }.disabled(working || !options.captions.isEmpty)
-                    .task(id: transcribe) {
-                        guard transcribe, let audioURL else { return }
-                        defer {
-                            working = false
-                            transcribe = false
+                if #available(iOS 26, macOS 26, *) {
+                    Button(epText("裝置端語音辨識", "Transcribe on device"), systemImage: "captions.bubble") {
+                        working = true
+                        transcribe = true
+                    }.disabled(working || !options.captions.isEmpty)
+                        .task(id: transcribe) {
+                            guard transcribe, let audioURL else { return }
+                            defer {
+                                working = false
+                                transcribe = false
+                            }
+                            do {
+                                note = nil
+                                let lines = try await Self.recognize(audioURL, language: epText("zh-TW", "en-US"))
+                                try Task.checkCancellation()
+                                guard !lines.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+                                options.times = lines.map(\.0)
+                                options.captions = lines.map(\.1).joined(separator: "\n")
+                                options.original = options.captions
+                            } catch {
+                                note = epText(
+                                    "未安裝適用的語音模型或未辨識到人聲，可直接輸入字幕。",
+                                    "No installed model or speech detected. Enter captions manually.")
+                            }
                         }
-                        do {
-                            note = nil
-                            let lines = try await Self.recognize(audioURL, language: epText("zh-TW", "en-US"))
-                            try Task.checkCancellation()
-                            guard !lines.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
-                            options.times = lines.map(\.0)
-                            options.captions = lines.map(\.1).joined(separator: "\n")
-                            options.original = options.captions
-                        } catch {
-                            note = epText(
-                                "未安裝適用的語音模型或未辨識到人聲，可直接輸入字幕。",
-                                "No installed model or speech detected. Enter captions manually.")
-                        }
-                    }
+                }
                 TextField(epText("每行一句，可手動輸入", "One caption per line"), text: $options.captions, axis: .vertical)
                     .lineLimit(2...8).disabled(working)
                 Text(
@@ -79,6 +81,7 @@ struct EPWebMediaSettings: View {
 
     }
 
+    @available(iOS 26, macOS 26, *)
     @concurrent static func recognize(_ url: URL, language: String) async throws -> [(Double, String)] {
         guard let locale = await SpeechTranscriber.supportedLocale(equivalentTo: Locale(identifier: language)) else {
             throw CocoaError(.featureUnsupported)

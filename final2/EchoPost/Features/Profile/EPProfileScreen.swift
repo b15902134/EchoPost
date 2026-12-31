@@ -26,6 +26,7 @@ struct EPProfileScreen: View {
                 EPInterfaceLanguagePicker()
                 EPAppearancePicker()
                 EPPostalSoundSetting()
+                NavigationLink(EPPolicyView.title) { EPPolicyView() }
             }
         }.scrollContentBackground(.hidden).background(EPStyle.paper).navigationTitle("")
     }

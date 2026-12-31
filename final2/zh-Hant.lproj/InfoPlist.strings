@@ -7,8 +7,6 @@
 /* Privacy - Camera Usage Description */
 "NSCameraUsageDescription" = "拍攝明信片照片，或掃描明信片 QR Code 填入領取編號。";
 
-/* Privacy - Local Network Usage Description */
-"NSLocalNetworkUsageDescription" = "開發測試時連接本機聲音郵局服務。正式寄件使用安全雲端連線。";
 
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "在私人回憶地圖記下位置；寄件不包含 GPS 座標。";
@@ -16,3 +14,5 @@
 /* Privacy - Microphone Usage Description */
 "NSMicrophoneUsageDescription" = "錄下當下的聲音，製作聲音明信片。";
 
+
+"NSFaceIDUsageDescription" = "使用 Face ID 解鎖 EchoPost 私人收藏。";

@@ -31,9 +31,19 @@
 3. **完成**　預覽正反面後存進收藏，也可以設定時光膠囊。分享 HTML 時，收件人可用照片兩側的箭頭換圖，左右滑動翻面，或開啟全文閱讀。
 4. **重逢**　用「臺北 兩站」搜尋不同欄位的文字，或從每日回憶 Widget 回到作品詳細頁。
 
+## 1.0.0（Build 1）發行候選版
+
+App 和每日回憶 Widget 的最低部署版本均為 iOS 18.0。iOS 26 以上可搭配相容的裝置端語音模型產生字幕，舊版可手動輸入。設定頁新增隱私權與使用條款，寄件前需確認上傳同意。
+
+此版更換了 Bundle ID 與 App Group。舊開發版的收藏不會自動轉移，請先保留舊 App 並匯出備份，再於新版匯入核對。
+
+本機候選版已完成未簽署的 Release 封存，88 項 Swift 測試通過。尚未上架，真機跨裝置寄收仍待驗證。公開原始碼保留自訂郵局設定。
+
+[商店文案](Release/AppStore.txt) · [隱私政策草稿](Release/Privacy-DRAFT.html) · [素材授權待核清冊](Release/素材授權清冊.csv)
+
 ## 在 Xcode 執行
 
-1. 使用支援 project.xcproj 格式與 iOS 27.2 SDK 的 Xcode，開啟 [final2.xcodeproj](final2.xcodeproj)。
+1. 使用支援 project.xcproj 格式的 Xcode 27，開啟 [final2.xcodeproj](final2.xcodeproj)。
 2. 選擇 final2 scheme 和符合部署版本的 iPhone 或 iPad 模擬器，按 ⌘R。可先用相簿、文字及音訊匯入體驗本機流程。
 3. 真機執行時，替 App 和 DailyMemoryExtension 選擇開發團隊，設定可用的 Bundle ID。兩個 target 須共用同一個 App Group，並同步更新 [entitlements](DailyMemory.entitlements) 和程式中的群組識別碼。
 4. 錄音、拍攝與定位需要對應權限。麥克風收音、藍牙與背景中斷請在實體裝置測試。
@@ -58,7 +68,7 @@
 | [DailyMemory](DailyMemory) | WidgetKit 時間軸與主畫面小工具 |
 | [EchoPostChecks](EchoPostChecks) | Swift Testing 測試與 WebKit 檢查 |
 
-在 macOS 專案根目錄執行 `swift test --package-path EchoPostChecks`。若已安裝 Node.js，可另執行 `node GooglePost/Test.js`。本機測試無法驗證實際 Google 部署或真機收音。
+在 macOS 專案根目錄執行 `swift test --package-path EchoPostChecks`。郵局本機測試需依序將 GooglePost/Code.gs 和 GooglePost/Test.js 放入同一個 JavaScriptCore 環境執行。本機測試無法驗證實際 Google 部署或真機收音。
 
 ## 素材與授權
 

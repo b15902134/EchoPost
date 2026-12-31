@@ -3,7 +3,7 @@ import LocalAuthentication
 import WidgetKit
 
 enum EPPrivacy {
-    static let suite = "group.devplaceholder.O2A2IP2M.final2.daily"
+    static let suite = "group.com.b15902134.EchoPost"
     static let key = "EchoPost.requireUnlock"
     static func authenticate() async throws -> Bool {
         let context = LAContext()
