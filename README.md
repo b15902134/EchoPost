@@ -2,6 +2,10 @@
 
 用 SwiftUI 記錄生活裡的聲音與畫面，把一段日常寄給想念的人，也留一份給未來的自己。
 
+**老師接手上架**　[從這裡開始](Release/README.md) · [下載 Xcode 專案](https://github.com/b15902134/EchoPost/archive/refs/heads/main.zip) · [TestFlight 清單](Release/TestFlight.md)
+
+[支援網頁](https://b15902134.github.io/EchoPost/) · [隱私政策草稿](https://b15902134.github.io/EchoPost/privacy.html) · [Google 郵局技術附錄](Release/Appendix.md)
+
 [操作實錄 · 1 分 37 秒](media/operation-guide.mp4) · [有聲成品 · 12 秒](media/city.mp4) · [互動明信片原檔](media/city.html)
 
 ![《城市的聲音》明信片正反面，雨後街口的黃傘與即將離站的公車](media/05-card.png)
