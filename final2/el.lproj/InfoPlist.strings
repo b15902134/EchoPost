@@ -1,0 +1,18 @@
+/* Bundle display name */
+"CFBundleDisplayName" = "EchoPost";
+
+/* Bundle name */
+"CFBundleName" = "EchoPost";
+
+/* Privacy - Camera Usage Description */
+"NSCameraUsageDescription" = "Τραβήξτε μια φωτογραφία για την καρτ ποστάλ ή σαρώστε έναν κωδικό QR για να συμπληρώσετε τον κωδικό παραλαβής.";
+
+/* Privacy - Local Network Usage Description */
+"NSLocalNetworkUsageDescription" = "Το EchoPost συνδέεται με τοπική υπηρεσία αλληλογραφίας κατά τις δοκιμές. Η αποστολή καρτ ποστάλ γίνεται μέσω ασφαλούς σύνδεσης στο cloud.";
+
+/* Privacy - Location When In Use Usage Description */
+"NSLocationWhenInUseUsageDescription" = "Αποθηκεύστε την τοποθεσία στον προσωπικό σας χάρτη αναμνήσεων. Οι συντεταγμένες GPS παραμένουν ιδιωτικές κατά την αποστολή.";
+
+/* Privacy - Microphone Usage Description */
+"NSMicrophoneUsageDescription" = "Ηχογραφήστε τους ήχους γύρω σας για να δημιουργήσετε μια ηχητική καρτ ποστάλ.";
+

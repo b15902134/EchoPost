@@ -1,0 +1,75 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "EchoPost" : {
+
+    },
+    "收藏第一張明信片，讓回憶從這裡開始。" : {
+      "localizations" : {
+        "el" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Αποθηκεύστε την πρώτη σας καρτ ποστάλ εδώ."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Save your first postcard to start your collection."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "收藏第一張明信片，讓回憶從這裡開始。"
+          }
+        }
+      }
+    },
+    "每天遇見一張收藏的明信片，點一下聆聽當時的聲音。" : {
+      "localizations" : {
+        "el" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ανακαλύψτε κάθε μέρα μια καρτ ποστάλ από τη συλλογή σας. Ανοίξτε τη για να ακούσετε την ηχογράφηση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Rediscover a saved postcard every day. Open it to play its recording."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "每天遇見一張收藏的明信片，點一下聆聽當時的聲音。"
+          }
+        }
+      }
+    },
+    "每日回憶" : {
+      "localizations" : {
+        "el" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ανάμνηση ημέρας"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Daily Memory"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "每日回憶"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}
